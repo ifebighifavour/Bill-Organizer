@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Bills Organiser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="app-header">
+    <h1>Monthly Bills Organiser</h1>
+    <button id="addBillBtn" class="btn btn-primary">+ Add Bill</button>
+  </header>
+
+  <section class="budget-panel">
+    <div class="budget-field">
+      <label for="monthlyEarnings">Monthly Earnings (€)</label>
+      <input type="number" id="monthlyEarnings" min="0" step="0.01" placeholder="0.00">
+    </div>
+  </section>
+
+  <section class="summary-grid" id="summaryGrid">
+    <div class="summary-card">
+      <span class="summary-label">Total Monthly Bills</span>
+      <span class="summary-value" id="summaryTotal">€0.00</span>
+    </div>
+    <div class="summary-card summary-paid">
+      <span class="summary-label">Total Paid</span>
+      <span class="summary-value" id="summaryPaid">€0.00</span>
+    </div>
+    <div class="summary-card summary-unpaid">
+      <span class="summary-label">Total Unpaid</span>
+      <span class="summary-value" id="summaryUnpaid">€0.00</span>
+    </div>
+    <div class="summary-card" id="remainingCard">
+      <span class="summary-label">Remaining After Bills</span>
+      <span class="summary-value" id="summaryRemaining">€0.00</span>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="control-group">
+      <label for="filterSelect">Filter</label>
+      <select id="filterSelect">
+        <option value="all">All</option>
+        <option value="paid">Paid</option>
+        <option value="unpaid">Unpaid</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="sortSelect">Sort by</label>
+      <select id="sortSelect">
+        <option value="amount-desc">Amount (highest)</option>
+        <option value="amount-asc">Amount (lowest)</option>
+        <option value="category-asc">Category (A-Z)</option>
+        <option value="name-asc">Name (A-Z)</option>
+      </select>
+    </div>
+
+    <div class="control-group control-actions">
+      <button id="exportCsvBtn" class="btn btn-secondary">Export CSV</button>
+      <button id="clearAllBtn" class="btn btn-danger">Clear All Data</button>
+    </div>
+  </section>
+
+  <section class="bills-section">
+    <div id="emptyState" class="empty-state" hidden>
+      <p>No bills yet. Click "Add Bill" to get started.</p>
+    </div>
+
+    <div class="bills-table-wrapper">
+      <table class="bills-table" id="billsTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Notes</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="billsTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Add Bill</h2>
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+    </div>
+
+    <form id="billForm" class="bill-form">
+      <input type="hidden" id="billId">
+
+      <div class="form-group">
+        <label for="billName">Bill Name *</label>
+        <input type="text" id="billName" required maxlength="60" placeholder="e.g. Electricity">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="billAmount">Amount (€) *</label>
+          <input type="number" id="billAmount" required min="0" step="0.01" placeholder="0.00">
+        </div>
+
+        <div class="form-group">
+          <label for="billCategory">Category *</label>
+          <select id="billCategory" required>
+            <option value="Housing">Housing</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Subscriptions">Subscriptions</option>
+            <option value="Insurance">Insurance</option>
+            <option value="Transport">Transport</option>
+            <option value="Savings">Savings</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="billPaid">
+          Paid
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label for="billNotes">Notes (optional)</label>
+        <textarea id="billNotes" maxlength="200" rows="3" placeholder="Any extra details..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="cancelFormBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveBillBtn">Save Bill</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
